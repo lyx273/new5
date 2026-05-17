@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>黄吴浩警示录 - 别打瓦乱认妈妈</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* 避免拖动/选中文字干扰，但保留可读性 */
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a1e2c 0%, #2a2f3f 100%);
+            font-family: 'Segoe UI', 'Poppins', 'SF Pro Text', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 动态光晕背景 */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 100, 80, 0.15), rgba(0, 0, 0, 0) 70%);
+            animation: slowRotate 30s infinite linear;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes slowRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 主卡片 */
+        .warning-card {
+            position: relative;
+            z-index: 10;
+            max-width: 620px;
+            width: 100%;
+            background: rgba(18, 22, 35, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 3.5rem;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(255, 100, 80, 0.2) inset, 0 0 0 4px rgba(255, 255, 255, 0.05) inset;
+            padding: 2rem 2rem 2.5rem;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255, 140, 100, 0.3);
+            text-align: center;
+        }
+
+        .warning-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 头部警示符号 */
+        .icon-area {
+            font-size: 5rem;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+            margin-bottom: 0.5rem;
+        }
+
+        .main-title {
+            font-size: 2.9rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #FFB347, #FF6B4A, #FF3A2F);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 550px) {
+            .main-title {
+                font-size: 2rem;
+                white-space: normal;
+                word-break: keep-all;
+            }
+            .warning-card {
+                padding: 1.5rem;
+            }
+        }
+
+        .sub-warning {
+            font-size: 1.15rem;
+            color: #ffcf9a;
+            background: rgba(0, 0, 0, 0.5);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 160, 100, 0.6);
+        }
+
+        .name-highlight {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #F9D976, #F39F86);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            margin: 0.5rem 0;
+            text-shadow: 0 0 8px rgba(0,0,0,0.3);
+        }
+
+        .message-box {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 2rem;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid #ff5e4a;
+            text-align: left;
+            backdrop-filter: blur(8px);
+        }
+
+        .message-box p {
+            color: #f0e6d0;
+            font-size: 1.15rem;
+            line-height: 1.45;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .angry-emoji {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 2px #a1220f);
+        }
+
+        /* 按键区 */
+        .button-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 25px 0 20px;
+        }
+
+        .warn-btn {
+            background: linear-gradient(95deg, #2c2e3e, #1e1f2c);
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: #ffe1b3;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 0 #0b0b12;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        .warn-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0b0b12;
+        }
+
+        .primary-btn {
+            background: linear-gradient(95deg, #e34d3a, #c1311f);
+            color: white;
+            box-shadow: 0 5px 0 #7a2013;
+            letter-spacing: 1px;
+        }
+
+        .primary-btn:hover {
+            background: linear-gradient(95deg, #ff5e48, #d93a26);
+            transform: scale(0.98);
+            box-shadow: 0 3px 0 #7a2013;
+        }
+
+        .reset-btn {
+            background: linear-gradient(95deg, #3a3e55, #252838);
+            color: #ffd9a5;
+        }
+
+        /* 计数器区域 */
+        .counter-box {
+            background: #0f111cbb;
+            border-radius: 3rem;
+            padding: 0.8rem 1.2rem;
+            margin: 20px auto 15px;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 130, 90, 0.5);
+        }
+
+        .counter-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffbc8c;
+        }
+
+        .counter-value {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: #00000080;
+            padding: 0 12px;
+            border-radius: 50px;
+            font-family: monospace;
+            color: #ffa26b;
+            letter-spacing: 2px;
+        }
+
+        .max-warning {
+            font-size: 0.85rem;
+            color: #ffae70;
+            background: #2e1e16b3;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* 动态嘲讽弹幕/提示区 */
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #000000dd;
+            backdrop-filter: blur(20px);
+            color: #ffae70;
+            padding: 12px 28px;
+            border-radius: 80px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            z-index: 999;
+            transition: all 0.2s ease;
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            border-left: 5px solid #ff4d2e;
+            border-right: 5px solid #ff4d2e;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 550px) {
+            .toast-message {
+                white-space: normal;
+                width: 90%;
+                text-align: center;
+                font-size: 0.9rem;
+                padding: 10px 16px;
+                bottom: 20px;
+            }
+            .button-panel {
+                gap: 12px;
+            }
+            .warn-btn {
+                padding: 8px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* 打瓦特效区 */
+        .shake-effect {
+            animation: shakeBlast 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @keyframes shakeBlast {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(0); }
+        }
+
+        /* 火焰动效背景闪烁 */
+        .fire-bg {
+            transition: 0.05s linear;
+        }
+        .footer {
+            font-size: 0.7rem;
+            color: #aa9f8c;
+            margin-top: 25px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="warning-card" id="mainCard">
+    <div class="icon-area">⚠️🚫🤬</div>
+    <div class="main-title">别打瓦！别乱认妈妈！</div>
+    <div class="sub-warning">【 严正警告 · 即刻生效 】</div>
+    
+    <div class="name-highlight">
+        黄 吴 浩
+    </div>
+    
+    <div class="message-box">
+        <p>
+            <span class="angry-emoji">😡👊</span>
+            <span>打瓦（Valorant）上瘾 + 乱认妈妈 = 双重恶习！<br>
+            请立刻停止这种行为，专注现实，尊重情感！</span>
+        </p>
+    </div>
+
+    <!-- 计数追踪区：记录认妈妈的次数警示 -->
+    <div class="counter-box">
+        <span class="counter-label">🚨 乱认妈妈记录次数 :</span>
+        <span class="counter-value" id="momCountDisplay">0</span>
+        <span class="max-warning" id="warningMsg">克制自己，别再犯了！</span>
+    </div>
+
+    <!-- 交互按钮组 -->
+    <div class="button-panel">
+        <button class="warn-btn primary-btn" id="offendBtn">
+            🤦‍♂️ 他又乱认妈妈了！
+        </button>
+        <button class="warn-btn reset-btn" id="resetBtn">
+            🔄 反思重置计数
+        </button>
+        <button class="warn-btn" id="warnValBtn">
+            🎮 禁止打瓦！
+        </button>
+    </div>
+
+    <div class="footer">
+        ⚡ 每一句“乱认妈妈”都会被记录 —— 黄吴浩请自重 ⚡
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-message"></div>
+
+<script>
+    // 严格模式
+    (function() {
+        // 存储认妈妈的次数
+        let momCount = 0;
+        // 获取显示元素
+        const momDisplay = document.getElementById('momCountDisplay');
+        const warningMsgSpan = document.getElementById('warningMsg');
+        const mainCard = document.getElementById('mainCard');
+        const toast = document.getElementById('toastMsg');
+        
+        let toastTimer = null;
+        
+        // 通用显示弹窗提醒 (短暂右下/底部浮动)
+        function showToast(message, isError = true) {
+            if (toastTimer) clearTimeout(toastTimer);
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) scale(1)';
+            // 增加错误/警告颜色区分
+            if (isError) {
+                toast.style.background = '#1a0f0cee';
+                toast.style.borderLeftColor = '#ff3a2f';
+                toast.style.borderRightColor = '#ff3a2f';
+                toast.style.color = '#ffb480';
+            } else {
+                toast.style.background = '#0f2a1cee';
+                toast.style.borderLeftColor = '#74c47c';
+                toast.style.borderRightColor = '#74c47c';
+                toast.style.color = '#c8ffb0';
+            }
+            toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) scale(0.95)';
+            }, 2500);
+        }
+        
+        // 画面震动效果（惩戒氛围）
+        function shakeElement() {
+            mainCard.classList.add('shake-effect');
+            setTimeout(() => {
+                mainCard.classList.remove('shake-effect');
+            }, 420);
+        }
+        
+        // 更新计数显示和额外警告文案以及特殊反应
+        function updateMomCounterUI() {
+            momDisplay.innerText = momCount;
+            // 根据次数改变警告语句和卡片视觉效果
+            if (momCount === 0) {
+                warningMsgSpan.innerHTML = "👍 暂无乱认记录，保持下去！";
+                warningMsgSpan.style.color = "#b8e1b0";
+                warningMsgSpan.style.background = "#1c361caa";
+            } else if (momCount <= 2) {
+                warningMsgSpan.innerHTML = "⚠️ 已乱认" + momCount + "次，快停止这个行为！";
+                warningMsgSpan.style.color = "#ffcf9a";
+                warningMsgSpan.style.background = "#2e1e16b3";
+            } else if (momCount <= 5) {
+                warningMsgSpan.innerHTML = "🔥 已经乱认" + momCount + "次！再认妈妈就要严厉惩罚了！";
+                warningMsgSpan.style.color = "#ffaa66";
+                warningMsgSpan.style.background = "#4a241ab3";
+                // 闪烁边框提示
+                mainCard.style.boxShadow = "0 0 0 3px #ff6a4a inset, 0 30px 45px black";
+                setTimeout(() => {
+                    if (momCount <= 5) mainCard.style.boxShadow = "";
+                }, 800);
+            } else if (momCount <= 9) {
+                warningMsgSpan.innerHTML = "💢 严重警告：已认妈" + momCount + "次！黄吴浩你清醒一点！";
+                warningMsgSpan.style.color = "#ff7a5c";
+                warningMsgSpan.style.background = "#631f0faa";
+                shakeElement(); // 次数多了自动震动提醒
+            } else {
+                warningMsgSpan.innerHTML = "🤬 失控！！累计认妈妈 " + momCount + " 次！再这样下去要电疗了！";
+                warningMsgSpan.style.color = "#ff4d30";
+                warningMsgSpan.style.background = "#8b2c1abb";
+                shakeElement();
+                // 超限额外重型特效
+                document.body.style.animation = "shakeBlast 0.3s ease-in-out";
+                setTimeout(() => { document.body.style.animation = ""; }, 300);
+            }
+            
+            // 动态根据次数改变卡牌氛围
+            if (momCount >= 7) {
+                mainCard.style.border = "2px solid #ff4a2a";
+            } else {
+                mainCard.style.border = "1px solid rgba(255, 140, 100, 0.3)";
+            }
+        }
+        
+        // 增加认妈妈事件 (打瓦+乱认双重罪恶警示)
+        function addMomOffense(reason = "乱认妈妈") {
+            momCount++;
+            updateMomCounterUI();
+            
+            // 根据次数不同的喊话语音感
+            let message = "";
+            if (momCount === 1) {
+                message = "😠 黄吴浩第一次乱认妈妈！别再犯傻了！";
+            } else if (momCount === 2) {
+                message = "😡 又认妈妈了！不要随便喊妈，尊重一下！";
+            } else if (momCount === 3) {
+                message = "🤯 第三次！黄吴浩你是想气死谁？别打瓦了清醒点！";
+            } else if (momCount <= 6) {
+                message = `⚠️ 警告！乱认妈妈已达 ${momCount} 次！立刻反思！`;
+            } else {
+                message = `💢💢 严重警告：累计认妈妈 ${momCount} 次！！黄吴浩，再乱认妈妈就没救了！！`;
+            }
+            
+            showToast(`黄吴浩 ${reason} +1 ！ ${message}`, true);
+            // 添加震动反馈
+            shakeElement();
+            
+            // 附加嘲讽特殊动态: 生成飘字特效（简单创建临时浮动元素）
+            createFloatingText(`认妈+1 (${momCount})`, mainCard);
+            
+            // 额外逻辑：如果次数超过10次，展示更夸张效果
+            if (momCount === 10) {
+                showToast("🔔 突破十次大关！黄吴浩必须反思并承诺不再乱认妈妈！🔔", true);
+                const superShake = () => {
+                    mainCard.style.transform = "scale(1.02) rotate(0.5deg)";
+                    setTimeout(() => { mainCard.style.transform = ""; }, 150);
+                };
+                superShake();
+            } else if (momCount > 10 && momCount % 3 === 0) {
+                // 每三次进一步警告
+                showToast(`📢 黄吴浩！已经认妈妈${momCount}次了！悬崖勒马！`, true);
+            }
+        }
+        
+        // 禁止打瓦专用警告，附带对黄吴浩的特殊提醒
+        function warnNoValorant() {
+            showToast("🎮 警告：黄吴浩禁止沉迷打瓦（Valorant）！打瓦伤身且乱认妈妈更严重！", true);
+            shakeElement();
+            // 额外搞一个动态文字飘浮提醒
+            createFloatingText("别再打瓦啦！！", mainCard);
+            // 同时可以额外鼓励提醒
+            const randomAdvice = [
+                "去运动、学习，别打瓦了！",
+                "瓦洛兰特不是你的归宿！",
+                "拒绝打瓦，回归现实交友",
+                "打瓦 → 情绪上头→ 乱认妈妈恶性循环！"
+            ];
+            const advice = randomAdvice[Math.floor(Math.random() * randomAdvice.length)];
+            setTimeout(() => {
+                showToast(`💡 小建议：${advice}`, false);
+            }, 1000);
+        }
+        
+        // 重置计数 (反思重置)
+        function resetCount() {
+            if (momCount === 0) {
+                showToast("🧘 本来就没乱认妈妈，继续保持！", false);
+                return;
+            }
+            const prevCount = momCount;
+            momCount = 0;
+            updateMomCounterUI();
+            showToast(`✨ 黄吴浩深刻反思，重置了 ${prevCount} 次乱认妈妈的记录，重新做人！✨`, false);
+            // 重置同时清除边框过激样式
+            mainCard.style.border = "1px solid rgba(255, 140, 100, 0.3)";
+            mainCard.style.boxShadow = "";
+            // 庆祝特效
+            createFloatingText("浪子回头！", mainCard);
+            // 闪一下绿光
+            mainCard.style.transition = "box-shadow 0.2s";
+            mainCard.style.boxShadow = "0 0 0 4px #4caf50 inset";
+            setTimeout(() => {
+                mainCard.style.boxShadow = "";
+            }, 500);
+        }
+        
+        // 漂浮文字效果 (临时div 制造打瓦或认妈妈的飘字)
+        function createFloatingText(text, parentElement) {
+            const floatDiv = document.createElement('div');
+            floatDiv.innerText = text;
+            floatDiv.style.position = 'absolute';
+            floatDiv.style.left = (Math.random() * 70 + 15) + '%';
+            floatDiv.style.bottom = '20%';
+            floatDiv.style.fontSize = '1.5rem';
+            floatDiv.style.fontWeight = 'bold';
+            floatDiv.style.color = `hsl(${Math.random() * 30 + 20}, 100%, 65%)`;
+            floatDiv.style.textShadow = '0 2px 4px black';
+            floatDiv.style.pointerEvents = 'none';
+            floatDiv.style.zIndex = '999';
+            floatDiv.style.whiteSpace = 'nowrap';
+            floatDiv.style.opacity = '1';
+            floatDiv.style.transition = 'transform 1.2s ease-out, opacity 1s';
+            floatDiv.style.transform = 'translateY(0)';
+            parentElement.style.position = 'relative';
+            parentElement.appendChild(floatDiv);
+            
+            // 动画上浮消失
+            requestAnimationFrame(() => {
+                floatDiv.style.transform = 'translateY(-80px)';
+                floatDiv.style.opacity = '0';
+            });
+            setTimeout(() => {
+                if (floatDiv.parentNode) floatDiv.parentNode.removeChild(floatDiv);
+            }, 1200);
+        }
+        
+        // 绑定按钮事件
+        const offendBtn = document.getElementById('offendBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const warnValBtn = document.getElementById('warnValBtn');
+        
+        offendBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // 核心事件：乱认妈妈
+            addMomOffense("乱认妈妈行为");
+            // 额外增加一个独立分析， 打瓦与乱认关联提醒
+            if (momCount % 3 === 0 && momCount !== 0) {
+                setTimeout(() => {
+                    showToast("🎮 统计表明，打瓦之后更容易乱认妈妈！黄吴浩请切断恶性循环！", false);
+                }, 500);
+            }
+        });
+        
+        resetBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            resetCount();
+        });
+        
+        warnValBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            warnNoValorant();
+            // 每次警告打瓦时候，警告乱认妈妈倾向
+            if (momCount > 0) {
+                showToast(`⚠️ 你现在已经有 ${momCount} 次乱认妈妈记录！打瓦只会恶化这个坏习惯！`, true);
+            } else {
+                showToast("✅ 继续保持0认妈记录，同时远离打瓦！好样的！", false);
+            }
+            // 额外附加一些文字冒泡
+            createFloatingText("🔫 拒绝瓦洛兰特", mainCard);
+        });
+        
+        // 初始化显示和附加效果，顺便防止意外双击页面默认事件
+        updateMomCounterUI();
+        
+        // 额外有趣的首次加载温馨提示
+        setTimeout(() => {
+            showToast("黄吴浩专用警示板：打瓦＋乱认妈妈 双倍邪恶，请立即悔改！", true);
+        }, 500);
+        
+        // 增加防沉迷气氛：动态年代提醒, 而且按键都要大声
+        // 全局添加右键禁止(少许恶搞无关紧要)
+        document.addEventListener('contextmenu', (e) => {
+            if (e.target.closest('.warning-card')) {
+                e.preventDefault();
+                showToast("不准偷懒，正视黄吴浩的问题！", false);
+                return false;
+            }
+        });
+    })();
+</script>
+</body>
+</html>
